@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bavli digests map: Rif, Ein Yaakov and Rosh against the Talmud</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--rif:#2f6db5;--ey:#d0861b;--both:#7b4fb3;--partial:#a8c5e9;--neither:#e2e2e0;--norif:#f1f1ef;
+--ink:#1f2328;--mute:#5d6570;--line:#d8dbe0;--bg:#fbfbfa;--panel:#fff;--hl:#fff1a8}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0;font-weight:650}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+.legend button{border:1px solid var(--line);background:#fff;border-radius:14px;padding:3px 10px;cursor:pointer;display:flex;align-items:center;gap:6px;font:inherit}
+.legend button.off{opacity:.35}
+.sw{width:12px;height:12px;border-radius:2px;display:inline-block}
+.L-rif{background:var(--rif)}.L-ey{background:var(--ey)}.L-both{background:var(--both)}.L-partial{background:var(--partial)}
+.L-neither{background:var(--neither)}.L-norif{background:repeating-linear-gradient(45deg,#e6e6e4 0 3px,#f6f6f4 3px 6px)}
+header .tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+input,button.b{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:#fff}
+button.b{cursor:pointer}
+main{display:grid;grid-template-columns:250px 1fr 470px;height:calc(100vh - 58px)}
+nav{overflow:auto;border-right:1px solid var(--line);padding:8px 0;background:var(--panel)}
+nav .t{padding:5px 14px;cursor:pointer}
+nav .t:hover{background:#f2f4f7}
+nav .t.sel{background:#e8eef8;font-weight:600}
+nav .t .nm{display:flex;justify-content:space-between;font-size:13px}
+nav .t .nm small{color:var(--mute);font-weight:400}
+.bar{display:flex;height:7px;border-radius:2px;overflow:hidden;margin-top:3px;background:var(--neither)}
+nav .sep{font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em;padding:12px 14px 4px}
+#grid{overflow:auto;padding:12px 18px 40px}
+#ttl{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+#ttl h2{margin:0;font-size:16px}
+#ttl .st{color:var(--mute);font-size:13px}
+.row{display:flex;align-items:center;gap:8px;margin:2px 0}
+.row .a{width:44px;text-align:right;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums;flex:none}
+.row .segs{display:flex;flex:1;gap:1px;height:16px;min-width:0}
+.seg{min-width:3px;cursor:pointer;border-radius:1px}
+.seg.dim{opacity:.12}
+.seg.cur{outline:2px solid #111;outline-offset:1px;z-index:1}
+.seg.rv-ok{box-shadow:inset 0 -3px 0 #1a7f37}.seg.rv-bad{box-shadow:inset 0 -3px 0 #cf222e}
+aside{overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:14px 16px 40px}
+aside h3{margin:0 0 4px;font-size:15px}
+.meta{font-size:12.5px;color:var(--mute);margin-bottom:8px}
+.meta a{color:var(--rif)}
+.covs{display:grid;grid-template-columns:70px 1fr 44px;gap:3px 8px;align-items:center;font-size:12.5px;margin:8px 0 12px}
+.cb{height:7px;background:#eee;border-radius:2px;position:relative}
+.cb i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.cb .th{position:absolute;top:-3px;bottom:-3px;width:1px;background:#333}
+.he{direction:rtl;text-align:right;font-family:"Frank Ruhl Libre","David Libre","Noto Serif Hebrew","Times New Roman",serif;font-size:17px;line-height:1.65}
+.he mark{background:var(--hl);padding:0 1px;border-radius:2px}
+.box{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0}
+.box .lb{font-size:12px;color:var(--mute);margin-bottom:4px;display:flex;justify-content:space-between}
+details summary{cursor:pointer;font-size:12.5px;color:var(--mute)}
+.rv{display:flex;gap:6px;align-items:center;margin:10px 0}
+.rv button.on{background:#111;color:#fff;border-color:#111}
+.rv input{flex:1}
+.empty{color:var(--mute);padding:30px 0}
+#sum{position:fixed;inset:60px 10% auto 10%;max-height:80vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 22px;box-shadow:0 10px 40px rgba(0,0,0,.15);display:none;z-index:5}
+#sum table{border-collapse:collapse;font-size:12.5px;margin:6px 0 14px}
+#sum td,#sum th{border-bottom:1px solid #eee;padding:2px 8px;text-align:right}
+#sum td:first-child,#sum th:first-child{text-align:left}
+.kbd{font-size:11px;color:var(--mute)}
+@media (max-width:1300px){main{grid-template-columns:200px 1fr 420px}}
+@media (max-width:1000px){main{grid-template-columns:170px 1fr 360px}.legend{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bavli digests map <small style="font-weight:400;color:var(--mute);font-size:13px">Rif · Ein Yaakov · Rosh against the Talmud · <a href="https://github.com/EzraBrand/bavli-digests-map" style="color:var(--rif)">about</a></small></h1>
+  <div class="legend" id="legend"></div>
+  <div class="tools">
+    <input id="jump" placeholder="go to: 67a" size="9">
+    <button class="b" id="sumbtn">Summary</button>
+    <button class="b" id="export" title="Your marks are kept in this browser only">Export notes (<span id="nnotes">0</span>)</button>
+  </div>
+</header>
+<main>
+  <nav id="nav"></nav>
+  <section id="grid"><div class="empty">Choose a tractate.</div></section>
+  <aside id="det"><div class="empty">Click a segment. <br><span class="kbd">← → move between segments · 1 = layer right · 2 = layer wrong</span></div></aside>
+</main>
+<div id="sum"></div>
+<script>
+const INDEX = [{"tractate": "Arakhin", "file": "Arakhin", "rif": false, "words": 25636, "layers": {"norif": 25636}}, {"tractate": "Avodah Zarah", "file": "Avodah_Zarah", "rif": true, "words": 52976, "layers": {"both": 626, "ey": 7694, "neither": 28568, "partial": 6361, "rif": 9727}}, {"tractate": "Bava Batra", "file": "Bava_Batra", "rif": true, "words": 94716, "layers": {"both": 2422, "ey": 18354, "neither": 27489, "partial": 11266, "rif": 35185}}, {"tractate": "Bava Kamma", "file": "Bava_Kamma", "rif": true, "words": 91006, "layers": {"both": 1548, "ey": 6349, "neither": 51859, "partial": 11247, "rif": 20003}}, {"tractate": "Bava Metzia", "file": "Bava_Metzia", "rif": true, "words": 88778, "layers": {"both": 3421, "ey": 8131, "neither": 34057, "partial": 12201, "rif": 30968}}, {"tractate": "Beitzah", "file": "Beitzah", "rif": true, "words": 26689, "layers": {"both": 421, "ey": 1251, "neither": 14609, "partial": 3703, "rif": 6705}}, {"tractate": "Bekhorot", "file": "Bekhorot", "rif": false, "words": 42901, "layers": {"norif": 42901}}, {"tractate": "Berakhot", "file": "Berakhot", "rif": true, "words": 73242, "layers": {"both": 5722, "ey": 28454, "neither": 19712, "partial": 6771, "rif": 12583}}, {"tractate": "Chagigah", "file": "Chagigah", "rif": false, "words": 19290, "layers": {"norif": 19290}}, {"tractate": "Chullin", "file": "Chullin", "rif": true, "words": 93865, "layers": {"both": 1058, "ey": 7786, "neither": 60196, "partial": 9850, "rif": 14975}}, {"tractate": "Eruvin", "file": "Eruvin", "rif": true, "words": 71307, "layers": {"both": 726, "ey": 7001, "neither": 37010, "partial": 10140, "rif": 16430}}, {"tractate": "Gittin", "file": "Gittin", "rif": true, "words": 65133, "layers": {"both": 1028, "ey": 10010, "neither": 29205, "partial": 7147, "rif": 17743}}, {"tractate": "Horayot", "file": "Horayot", "rif": false, "words": 13294, "layers": {"norif": 13294}}, {"tractate": "Keritot", "file": "Keritot", "rif": false, "words": 27835, "layers": {"norif": 27835}}, {"tractate": "Ketubot", "file": "Ketubot", "rif": true, "words": 77313, "layers": {"both": 1604, "ey": 9884, "neither": 31891, "partial": 8318, "rif": 25616}}, {"tractate": "Kiddushin", "file": "Kiddushin", "rif": true, "words": 62142, "layers": {"both": 2247, "ey": 10477, "neither": 35106, "partial": 4784, "rif": 9528}}, {"tractate": "Makkot", "file": "Makkot", "rif": true, "words": 18281, "layers": {"both": 242, "ey": 3206, "neither": 12360, "partial": 719, "rif": 1754}}, {"tractate": "Megillah", "file": "Megillah", "rif": true, "words": 30041, "layers": {"both": 1211, "ey": 10958, "neither": 11478, "partial": 2317, "rif": 4077}}, {"tractate": "Meilah", "file": "Meilah", "rif": false, "words": 8738, "layers": {"norif": 8738}}, {"tractate": "Menachot", "file": "Menachot", "rif": true, "words": 76143, "layers": {"both": 513, "ey": 4781, "neither": 64565, "partial": 2367, "rif": 3917}}, {"tractate": "Moed Katan", "file": "Moed_Katan", "rif": true, "words": 23589, "layers": {"both": 1578, "ey": 5089, "neither": 8175, "partial": 2473, "rif": 6274}}, {"tractate": "Nazir", "file": "Nazir", "rif": false, "words": 29858, "layers": {"norif": 29858}}, {"tractate": "Nedarim", "file": "Nedarim", "rif": true, "words": 36370, "layers": {"both": 1803, "ey": 5206, "neither": 11472, "partial": 4483, "rif": 13406}}, {"tractate": "Niddah", "file": "Niddah", "rif": false, "words": 53698, "layers": {"norif": 53698}}, {"tractate": "Pesachim", "file": "Pesachim", "rif": true, "words": 86212, "layers": {"both": 1178, "ey": 12907, "neither": 59667, "partial": 4483, "rif": 7977}}, {"tractate": "Rosh Hashanah", "file": "Rosh_Hashanah", "rif": true, "words": 24835, "layers": {"both": 1523, "ey": 6569, "neither": 12881, "partial": 1026, "rif": 2836}}, {"tractate": "Sanhedrin", "file": "Sanhedrin", "rif": true, "words": 105048, "layers": {"both": 2862, "ey": 46795, "neither": 47666, "partial": 2808, "rif": 4917}}, {"tractate": "Shabbat", "file": "Shabbat", "rif": true, "words": 120845, "layers": {"both": 6662, "ey": 23805, "neither": 47694, "partial": 15552, "rif": 27132}}, {"tractate": "Shevuot", "file": "Shevuot", "rif": true, "words": 34946, "layers": {"both": 1478, "ey": 1876, "neither": 19772, "partial": 4273, "rif": 7547}}, {"tractate": "Sotah", "file": "Sotah", "rif": false, "words": 40354, "layers": {"norif": 40354}}, {"tractate": "Sukkah", "file": "Sukkah", "rif": true, "words": 34176, "layers": {"both": 598, "ey": 5287, "neither": 18853, "partial": 3315, "rif": 6123}}, {"tractate": "Taanit", "file": "Taanit", "rif": true, "words": 27413, "layers": {"both": 2054, "ey": 13640, "neither": 7621, "partial": 1313, "rif": 2785}}, {"tractate": "Tamid", "file": "Tamid", "rif": false, "words": 5139, "layers": {"norif": 5139}}, {"tractate": "Temurah", "file": "Temurah", "rif": false, "words": 24571, "layers": {"norif": 24571}}, {"tractate": "Yevamot", "file": "Yevamot", "rif": true, "words": 89466, "layers": {"both": 1811, "ey": 8058, "neither": 46381, "partial": 9640, "rif": 23576}}, {"tractate": "Yoma", "file": "Yoma", "rif": true, "words": 58785, "layers": {"both": 1147, "ey": 15013, "neither": 39896, "partial": 1195, "rif": 1534}}, {"tractate": "Zevachim", "file": "Zevachim", "rif": false, "words": 73709, "layers": {"norif": 73709}}];
+const SUMMARY = "# Rif and Ein Yaakov: four layers of the Bavli\n\n25 tractates with a Rif; 64,968 segments, 1,563,317 words.\n\n| layer | words | share | segments |\n|---|---:|---:|---:|\n| Rif only | 313,318 | 20.0% | 12,560 |\n| Ein Yaakov only | 278,581 | 17.8% | 8,856 |\n| both | 45,483 | 2.9% | 1,530 |\n| neither | 925,935 | 59.2% | 42,022 |\n\nIn the Rif: 23.0% of the words; in Ein Yaakov: 20.7%. If the two choices were independent, 'both' would be 4.8%; it is 2.9%.\nRif 'partial' (one phrase or a paraphrase): 10.8% more of the words.\nRosh 'in': 23.3%; of the Rif's words, the Rosh also has 79.6%.\n\n## By tractate (% of words)\n\n| tractate | words | Rif only | Ein Yaakov only | both | neither | Rif partial |\n|---|---|---|---|---|---|---|\n| Bava Batra | 94,716 | 37.1 | 19.4 | 2.6 | 40.9 | 13.4 |\n| Nedarim | 36,370 | 36.9 | 14.3 | 5.0 | 43.9 | 13.9 |\n| Bava Metzia | 88,778 | 34.9 | 9.2 | 3.9 | 52.1 | 14.4 |\n| Ketubot | 77,313 | 33.1 | 12.8 | 2.1 | 52.0 | 11.7 |\n| Gittin | 65,133 | 27.2 | 15.4 | 1.6 | 55.8 | 11.4 |\n| Moed Katan | 23,589 | 26.6 | 21.6 | 6.7 | 45.1 | 13.4 |\n| Yevamot | 89,466 | 26.4 | 9.0 | 2.0 | 62.6 | 11.4 |\n| Beitzah | 26,689 | 25.1 | 4.7 | 1.6 | 68.6 | 14.3 |\n| Eruvin | 71,307 | 23.0 | 9.8 | 1.0 | 66.1 | 14.9 |\n| Shabbat | 120,845 | 22.5 | 19.7 | 5.5 | 52.3 | 15.8 |\n| Bava Kamma | 91,006 | 22.0 | 7.0 | 1.7 | 69.3 | 13.0 |\n| Shevuot | 34,946 | 21.6 | 5.4 | 4.2 | 68.8 | 12.9 |\n| Avodah Zarah | 52,976 | 18.4 | 14.5 | 1.2 | 65.9 | 12.8 |\n| Sukkah | 34,176 | 17.9 | 15.5 | 1.7 | 64.9 | 10.6 |\n| Berakhot | 73,242 | 17.2 | 38.8 | 7.8 | 36.2 | 13.4 |\n| Chullin | 93,865 | 16.0 | 8.3 | 1.1 | 74.6 | 11.0 |\n| Kiddushin | 62,142 | 15.3 | 16.9 | 3.6 | 64.2 | 9.2 |\n| Megillah | 30,041 | 13.6 | 36.5 | 4.0 | 45.9 | 11.2 |\n| Rosh Hashanah | 24,835 | 11.4 | 26.5 | 6.1 | 56.0 | 6.7 |\n| Taanit | 27,413 | 10.2 | 49.8 | 7.5 | 32.6 | 8.5 |\n| Makkot | 18,281 | 9.6 | 17.5 | 1.3 | 71.5 | 4.7 |\n| Pesachim | 86,212 | 9.3 | 15.0 | 1.4 | 74.4 | 6.0 |\n| Menachot | 76,143 | 5.1 | 6.3 | 0.7 | 87.9 | 3.5 |\n| Sanhedrin | 105,048 | 4.7 | 44.5 | 2.7 | 48.0 | 4.9 |\n| Yoma | 58,785 | 2.6 | 25.5 | 2.0 | 69.9 | 2.7 |\n\n## Share of segments with each formula (%)\n\n| marker | Rif only | Ein Yaakov only | both | neither |\n|---|---|---|---|---|\n| objection (מיתיבי / איתיביה / והתניא / והא) | 1.9 | 1.2 | 1.0 | 3.0 |\n| question (איבעיא להו / בעי / מאי / למה לי) | 2.6 | 2.6 | 2.2 | 3.6 |\n| refutation (תיובתא / קשיא) | 1.6 | 1.6 | 0.7 | 3.3 |\n| alternative (אלא / ואיבעית אימא / לא קשיא) | 2.2 | 2.1 | 1.2 | 4.4 |\n| ruling (הלכה / והלכתא / אמר רב ... הלכה) | 4.1 | 1.3 | 2.8 | 1.9 |\n| baraita (תנו רבנן / תניא) | 4.5 | 5.0 | 9.6 | 2.3 |\n| mishnah (מתני׳) | 8.4 | 0.5 | 3.8 | 1.0 |\n| verse (שנאמר / דכתיב / ״…״) | 2.3 | 27.5 | 20.7 | 3.8 |\n";
+const CREDITS = `<h3>Sources</h3><p>Texts from the <a href="https://www.sefaria.org">Sefaria</a> export: Bavli, William Davidson Edition (Koren Noé Talmud), CC-BY-NC; Rif and Rosh, Vilna edition, public domain; Ein Yaakov, Daat, public domain. Segment numbers are Sefaria's (the Koren/Steinsaltz segments, also used by Bekiut). Method and data: <a href="https://github.com/EzraBrand/bavli-digests-map">github.com/EzraBrand/bavli-digests-map</a>.</p>`;
+const LAYERS = [["rif","Rif only"],["ey","Ein Yaakov only"],["both","Both"],["partial","Rif partial"],["neither","Neither"],["norif","No Rif on tractate"]];
+const LNAME = Object.fromEntries(LAYERS);
+const GRADE = {rif:[0.3,0.12], rosh:[0.3,0.12], ey:[0.4,0.15]};
+let shown = new Set(LAYERS.map(l=>l[0])), cur = null, curTr = null, flat = [];
+const notes = JSON.parse(localStorage.getItem("rifmap-notes")||"{}");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// legend = layer filter
+$("legend").innerHTML = LAYERS.map(([k,n]) => `<button data-l="${k}"><span class="sw L-${k}"></span>${n}</button>`).join("");
+$("legend").onclick = e => { const b = e.target.closest("button"); if(!b) return;
+  const k = b.dataset.l; shown.has(k) ? shown.delete(k) : shown.add(k); b.classList.toggle("off"); applyFilter(); };
+
+// tractate list
+function bar(t){ return `<div class="bar">` + LAYERS.map(([k]) => {const w=(t.layers[k]||0)/t.words*100; return w?`<span class="L-${k}" style="width:${w}%"></span>`:""}).join("") + `</div>`; }
+function navItem(t){ const r=t.layers.rif||0, e=t.layers.ey||0, b=t.layers.both||0;
+  const sub = t.rif ? `Rif ${Math.round((r+b)/t.words*100)}% · EY ${Math.round((e+b)/t.words*100)}%` : `EY ${Math.round(((t.layers.norif||0) && 0))||""}`;
+  return `<div class="t" data-t="${esc(t.tractate)}" data-f="${t.file}"><div class="nm">${esc(t.tractate)}<small>${t.rif?sub:"no Rif"}</small></div>${bar(t)}</div>`; }
+$("nav").innerHTML = `<div class="sep">With a Rif</div>` + INDEX.filter(t=>t.rif).map(navItem).join("")
+  + `<div class="sep">No Rif</div>` + INDEX.filter(t=>!t.rif).map(navItem).join("");
+$("nav").onclick = e => { const d = e.target.closest(".t"); if(d) openTr(d.dataset.t, d.dataset.f); };
+
+function openTr(tr, file, then){
+  document.querySelectorAll("nav .t").forEach(x => x.classList.toggle("sel", x.dataset.t===tr));
+  location.hash = encodeURIComponent(tr);
+  if (window.RIFMAP && RIFMAP[tr]) { render(tr); then && then(); return; }
+  $("grid").innerHTML = `<div class="empty">Loading ${esc(tr)}…</div>`;
+  const s = document.createElement("script"); s.src = `data/${file}.js`;
+  s.onload = () => { render(tr); then && then(); }; document.head.appendChild(s);
+}
+
+function render(tr){
+  curTr = tr; const D = RIFMAP[tr]; flat = D.segs;
+  const amuds = []; let last = null;
+  D.segs.forEach((g,i) => { if (g[0]!==last){ amuds.push({a:g[0], s:[]}); last=g[0]; } amuds.at(-1).s.push(i); });
+  const tw = D.segs.reduce((a,g)=>a+g[2],0), lw = {};
+  D.segs.forEach(g => lw[g[3]] = (lw[g[3]]||0)+g[2]);
+  const st = LAYERS.filter(([k])=>lw[k]).map(([k,n]) => `${n} ${Math.round(lw[k]/tw*100)}%`).join(" · ");
+  $("grid").innerHTML = `<div id="ttl"><h2>${esc(tr)}</h2><span class="st">${D.segs.length.toLocaleString()} segments · ${tw.toLocaleString()} words · ${st}</span></div>`
+    + amuds.map(a => `<div class="row" id="A-${a.a}"><span class="a">${a.a}</span><div class="segs">` + a.s.map(i => {
+        const g = D.segs[i], rv = notes[key(i)];
+        return `<div class="seg L-${g[3]}${rv?" rv-"+rv.v:""}" data-i="${i}" style="flex-grow:${Math.max(g[2],3)}" title="${a.a}:${g[1]} · ${LNAME[g[3]]} · Rif ${fmt(g[4])} · EY ${fmt(g[5])}"></div>`; }).join("") + `</div></div>`).join("");
+  applyFilter();
+}
+$("grid").onclick = e => { const s = e.target.closest(".seg"); if (s) show(+s.dataset.i); };
+function applyFilter(){ document.querySelectorAll(".seg").forEach(s => s.classList.toggle("dim", !shown.has(flat[+s.dataset.i][3]))); }
+const fmt = v => v===""||v==null ? "–" : (+v).toFixed(2);
+const key = i => `${curTr} ${flat[i][0]}:${flat[i][1]}`;
+
+// skeleton words, as in align.py (roughly): letters only, final forms, no inner/final ו י א
+function skel(w){ w = w.replace(/[^\u05D0-\u05EA]/g,"").replace(/[ךםןףץ]/g, c => "כמנפצ"["ךםןףץ".indexOf(c)]);
+  return w.length>1 ? w[0] + w.slice(1).replace(/[ויא]/g,"") : w; }
+function grams(toks){ const sk = toks.map(skel).map((s,i)=>[s,i]).filter(x=>x[0]); const out = [];
+  for (let i=0;i+3<sk.length;i++) out.push([sk.slice(i,i+4).map(x=>x[0]).join(" "), sk.slice(i,i+4).map(x=>x[1])]); return out; }
+function highlight(text, other){
+  const toks = text.split(/\s+/), og = new Set(grams((other||"").split(/\s+/)).map(g=>g[0])), on = new Set();
+  grams(toks).forEach(([g,ix]) => { if (og.has(g)) ix.forEach(i => on.add(i)); });
+  return { html: toks.map((t,i) => on.has(i) ? `<mark>${esc(t)}</mark>` : esc(t)).join(" ").replace(/<\/mark> <mark>/g," "), n: on.size, of: toks.length };
+}
+function covRow(name, v, d){ const [hi,lo] = GRADE[d]; const w = v===""?0:Math.min(+v,1)*100;
+  return `<span>${name}</span><span class="cb"><i class="L-${d==="ey"?"ey":"rif"}" style="width:${w}%;${d==="rosh"?"background:#6b7d93":""}"></i><span class="th" style="left:${hi*100}%"></span><span class="th" style="left:${lo*100}%;opacity:.35"></span></span><span>${fmt(v)}</span>`; }
+function sefUrl(ref){ return "https://www.sefaria.org/" + encodeURIComponent(ref.replace(/ (\d+[ab]?):(\d+)$/, ".$1.$2").replace(/ /g,"_")).replace(/%2C/g,",").replace(/%2F/g,"/"); }
+
+function show(i){
+  cur = i; const g = flat[i], D = RIFMAP[curTr], ref = `${curTr} ${g[0]}:${g[1]}`;
+  document.querySelectorAll(".seg.cur").forEach(s=>s.classList.remove("cur"));
+  const el = document.querySelector(`.seg[data-i="${i}"]`); if (el){ el.classList.add("cur"); el.scrollIntoView({block:"nearest"}); }
+  const [amud, seg, words, layer, rc, ec, oc, rref, eref, oref, rgrade, text] = g;
+  const rifT = rref ? D.passages[rref] : "", eyT = eref ? D.passages[eref] : "", roT = oref ? D.passages[oref] : "";
+  const hb = highlight(text, rifT || roT), hr = rifT ? highlight(rifT, text) : null;
+  const he = eyT ? highlight(eyT, text) : null, ho = roT ? highlight(roT, text) : null;
+  const rv = notes[ref] || {};
+  const tr_ = curTr.replace(/ /g,"_");
+  $("det").innerHTML = `<h3>${esc(ref)}</h3>
+   <div class="meta"><span class="sw L-${layer}"></span> ${LNAME[layer]} · ${words} words ·
+     <a href="https://www.sefaria.org/${tr_}.${amud}.${seg}" target="_blank">Sefaria</a> ·
+     <a href="https://bekiut.com/talmud/${tr_}/${amud}#${seg}" target="_blank">Bekiut</a> ·
+     <a href="https://shas.alhatorah.org/Full/${tr_}/${amud}" target="_blank">AlHaTorah</a></div>
+   <div class="covs">${covRow("Rif",rc,"rif")}${covRow("Ein Yaakov",ec,"ey")}${covRow("Rosh",oc,"rosh")}</div>
+   <div class="rv"><button class="b ${rv.v==="ok"?"on":""}" data-v="ok">Layer right</button><button class="b ${rv.v==="bad"?"on":""}" data-v="bad">Layer wrong</button>
+     <input id="note" placeholder="note" value="${esc(rv.n||"")}"></div>
+   <div class="box"><div class="lb"><span>Bavli${rifT||roT?` · marked: shared with ${rifT?"the Rif":"the Rosh"} (${hb.n}/${hb.of} words)`:""}</span></div><div class="he">${hb.html}</div></div>
+   ${rifT ? `<div class="box"><div class="lb"><span>${esc(rref)} (grade: ${rgrade})</span><a href="${sefUrl(rref)}" target="_blank">Sefaria</a></div><div class="he">${hr.html}</div></div>` : `<div class="box"><div class="lb">No Rif passage shares enough (coverage below 0.12).</div></div>`}
+   ${eyT ? `<details ${layer==="ey"||layer==="both"?"open":""}><summary>${esc(eref)}</summary><div class="box"><div class="he">${he.html}</div></div></details>` : ""}
+   ${roT ? `<details><summary>${esc(oref)}</summary><div class="box"><div class="he">${ho.html}</div></div></details>` : ""}`;
+  $("det").querySelectorAll(".rv button").forEach(b => b.onclick = () => review(b.dataset.v));
+  $("note").onchange = e => { (notes[ref] = notes[ref] || {v:""}).n = e.target.value; save(); };
+}
+function review(v){ if (cur==null) return; const ref = key(cur); const n = notes[ref] || {};
+  n.v = n.v===v ? "" : v; n.layer = flat[cur][3]; notes[ref] = n; save();
+  const el = document.querySelector(`.seg[data-i="${cur}"]`); el.classList.remove("rv-ok","rv-bad"); if (n.v) el.classList.add("rv-"+n.v); show(cur); }
+function save(){ localStorage.setItem("rifmap-notes", JSON.stringify(notes)); $("nnotes").textContent = Object.values(notes).filter(n=>n.v||n.n).length; }
+save();
+document.addEventListener("keydown", e => { if (e.target.tagName==="INPUT" || cur==null) return;
+  if (e.key==="ArrowRight"||e.key==="ArrowLeft"){ let i=cur, d=e.key==="ArrowRight"?1:-1;
+    do { i+=d; } while (i>=0 && i<flat.length && !shown.has(flat[i][3])); if (i>=0&&i<flat.length) show(i); e.preventDefault(); }
+  if (e.key==="1") review("ok"); if (e.key==="2") review("bad"); });
+$("jump").onkeydown = e => { if (e.key!=="Enter"||!curTr) return; const a = e.target.value.trim().replace(/[.:]$/,"");
+  const [am, sg] = a.split(":"); const i = flat.findIndex(g => g[0]===am && (!sg || g[1]==+sg)); if (i>=0) show(i); };
+$("export").onclick = () => { const rows = [["ref","layer","review","note"]].concat(Object.entries(notes).filter(([k,n])=>n.v||n.n).map(([k,n])=>[k,n.layer||"",n.v||"",n.n||""]));
+  const csv = "\ufeff" + rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "rif-map-review.csv"; a.click(); };
+// summary modal: the markdown tables of out/summary.md, rendered simply
+$("sumbtn").onclick = () => { const s = $("sum"); if (s.style.display==="block"){ s.style.display="none"; return; }
+  let html = "", tbl = null;
+  SUMMARY.split("\n").forEach(l => { if (l.startsWith("|")) { if (/^\|[-:| ]+\|$/.test(l)) return; const c = l.slice(1,-1).split("|").map(x=>x.trim());
+      if (!tbl){ tbl = [`<table><tr>${c.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>`]; } else tbl.push(`<tr>${c.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`); return; }
+    if (tbl){ html += tbl.join("") + "</table>"; tbl = null; }
+    if (l.startsWith("## ")) html += `<h3>${esc(l.slice(3))}</h3>`; else if (l.startsWith("# ")) html += `<h2>${esc(l.slice(2))}</h2>`; else if (l.trim()) html += `<p>${esc(l)}</p>`; });
+  if (tbl) html += tbl.join("") + "</table>";
+  s.innerHTML = `<button class="b" style="float:right" onclick="this.parentNode.style.display='none'">Close</button>` + html + CREDITS; s.style.display = "block"; };
+// open from hash, else Berakhot
+const h = decodeURIComponent(location.hash.slice(1)), start = INDEX.find(t => t.tractate===h) || INDEX.find(t => t.tractate==="Berakhot");
+if (start) openTr(start.tractate, start.file);
+window.addEventListener("hashchange", () => { const t = INDEX.find(x => x.tractate === decodeURIComponent(location.hash.slice(1)));
+  if (t && t.tractate !== curTr) openTr(t.tractate, t.file); });
+</script>
+</body>
+</html>
